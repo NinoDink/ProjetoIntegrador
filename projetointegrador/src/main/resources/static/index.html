@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consumo Consciente – Água e Energia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="menu" aria-label="Principal">
+    <a href="#inicio">Início</a>
+    <a href="#cadastrar">Cadastrar</a>
+    <a href="#agua">Água</a>
+    <a href="#energia">Energia</a>
+  </nav>
+
+  <main class="pagina">
+
+    <section class="tela" id="inicio">
+      <header class="titulo">
+        <h1>Consumo Consciente</h1>
+        <p class="sub">Cadastre o consumo. Clique em Água ou Energia para ver o que já foi cadastrado.</p>
+      </header>
+
+      <div class="cartoes" id="cadastrar">
+
+        <article class="cartao agua">
+          <h2><a href="#agua">Água</a></h2>
+          <form action="#inicio" method="post">
+            <p class="acao">Cadastrar</p>
+            <label for="agua-consumo" class="oculto">Consumo (litros)</label>
+            <input type="number" id="agua-consumo" placeholder="Consumo (litros)" name="consumo" min="0" step="0.01" required>
+            <label for="agua-data" class="oculto">Data</label>
+            <input type="date" id="agua-data" name="data" required>
+            <button type="submit">Cadastrar água</button>
+          </form>
+        </article>
+
+        <article class="cartao energia">
+          <h2><a href="#energia">Energia</a></h2>
+          <form action="#inicio" method="post">
+            <p class="acao">Cadastrar</p>
+            <label for="en-consumo" class="oculto">Consumo (kWh)</label>
+            <input type="number" id="en-consumo" placeholder="Consumo (kWh)" name="consumo" min="0" step="0.01" required>
+            <label for="en-data" class="oculto">Data</label>
+            <input type="date" id="en-data" name="data" required>
+            <button type="submit">Cadastrar energia</button>
+          </form>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="tela agua" id="agua">
+      <h1>Água</h1>
+
+      <div class="totais">
+        <p><strong>12.400 L</strong> consumo total</p>
+      </div>
+
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Consumo</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>28/11/2026</td><td>420 L</td>
+              <td class="acoes"><a href="#agua">Atualizar</a><a href="#agua" class="apagar">Apagar</a></td></tr>
+            <tr><td>27/11/2026</td><td>390 L</td>
+              <td class="acoes"><a href="#agua">Atualizar</a><a href="#agua" class="apagar">Apagar</a></td></tr>
+            <tr><td>26/11/2026</td><td>405 L</td>
+              <td class="acoes"><a href="#agua">Atualizar</a><a href="#agua" class="apagar">Apagar</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tela energia" id="energia">
+      <h1>Energia</h1>
+
+      <div class="totais">
+        <p><strong>310 kWh</strong> consumo total</p>
+      </div>
+
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Consumo</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>28/11/2026</td><td>10,5 kWh</td>
+              <td class="acoes"><a href="#energia">Atualizar</a><a href="#energia" class="apagar">Apagar</a></td></tr>
+            <tr><td>27/11/2026</td><td>9,8 kWh</td>
+              <td class="acoes"><a href="#energia">Atualizar</a><a href="#energia" class="apagar">Apagar</a></td></tr>
+            <tr><td>26/11/2026</td><td>11,2 kWh</td>
+              <td class="acoes"><a href="#energia">Atualizar</a><a href="#energia" class="apagar">Apagar</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calculadora">
+        <h2>Calcular gasto de energia</h2>
+        <form id="form-calc">
+          <div class="campo"><label for="aparelho">Aparelho</label>
+            <input type="text" id="aparelho" placeholder="Ex.: chuveiro"></div>
+          <div class="campo"><label for="potencia">Potência (W)</label>
+            <input type="number" id="potencia" min="0" step="1" required></div>
+          <div class="campo"><label for="horas">Horas por dia</label>
+            <input type="number" id="horas" min="0" max="24" step="0.1" required></div>
+          <div class="campo"><label for="dias">Dias no mês</label>
+            <input type="number" id="dias" min="1" max="31" value="30" required></div>
+          <div class="campo"><label for="tarifa">Tarifa (R$/kWh)</label>
+            <input type="number" id="tarifa" min="0" step="0.01" value="0.90" required></div>
+          <button type="submit">Calcular</button>
+        </form>
+        <div class="resultado" id="resultado" hidden>
+          <p><output id="res-kwh">0</output> kWh por mês</p>
+          <p class="custo">R$ <output id="res-custo">0,00</output> por mês</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
